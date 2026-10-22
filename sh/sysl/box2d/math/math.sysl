@@ -236,17 +236,22 @@ cos_sin(radians: f32) -> CosSin
     val pi2 = p * p
 
     // The cosine's approximation is valid on `[-pi/2, pi/2]`, so an angle outside it is reflected
-    // through `pi` and the sign flipped.
+    // through `pi` and the sign flipped. The square is its own `val`, as Box2D's C names it: written
+    // into `pi2 + y * y` it would fuse into the sum, rounded once where Box2D rounds twice.
     val c = if x < -0.5 * p then
                 val y = x + p
+                val y2 = y * y
 
-                -(pi2 - 4.0 * (y * y)) / (pi2 + y * y)
+                -(pi2 - 4.0 * y2) / (pi2 + y2)
             elif x > 0.5 * p then
                 val y = x - p
+                val y2 = y * y
 
-                -(pi2 - 4.0 * (y * y)) / (pi2 + y * y)
+                -(pi2 - 4.0 * y2) / (pi2 + y2)
             else
-                -(4.0 * (x * x) - pi2) / (pi2 + x * x)
+                val y2 = x * x
+
+                (pi2 - 4.0 * y2) / (pi2 + y2)
 
     // The sine's is valid on `[0, pi]`, so a negative angle is reflected and negated.
     val s = if x < 0.0 then
