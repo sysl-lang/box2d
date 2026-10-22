@@ -10,7 +10,7 @@ module sh.sysl.box2d
 
 import sh.sysl.box2d.c
 import sh.sysl.box2d.math.{Vec2, Rot, Transform, AABB, zero, identity, rot, cos_sin, atan2}
-import sysl.math.Float
+import sysl.math.{Float, ulp}
 
 // -- the library itself ---------------------------------------------------------------------------
 
@@ -95,16 +95,22 @@ end vector_perpendiculars
 // `atan2` are Box2D's polynomials written in sysl, and the claim that they are the *same*
 // polynomials is only worth anything if it is measured against the library's own.
 
-@test("cos_sin agrees with the library exactly, across the circle")
+// `cos_sin` is held to two ulps of the library's, not to its bits. sysl rounds a multiply feeding an
+// add once wherever the machine fuses, at every optimization level; clang decides fusing per site,
+// so the library's own sine at -8.5 moves by two ulps between `-O0` and `-O2`. Any other polynomial
+// is wrong by far more, so the bound still tells the port from a rewrite.
+@test("cos_sin agrees with the library to within two ulps, across the circle")
 cos_sin_matches_the_library()
     for i in 0..<73
         val angle = f32(i - 36) * 0.25
         val mine = cos_sin(angle)
         val theirs = c.compute_cos_sin(angle)
 
-        assert_eq(mine.cosine, theirs.cosine)
-        assert_eq(mine.sine, theirs.sine)
+        assert(within_two_ulps(mine.cosine, theirs.cosine), s"cosine at $angle: ${mine.cosine} vs ${theirs.cosine}")
+        assert(within_two_ulps(mine.sine, theirs.sine), s"sine at $angle: ${mine.sine} vs ${theirs.sine}")
 end cos_sin_matches_the_library
+
+private within_two_ulps(a: f32, b: f32) -> bool = (a - b).abs() <= 2.0 * ulp(b)
 
 @test("atan2 agrees with the library exactly, in all four quadrants")
 atan2_matches_the_library()
