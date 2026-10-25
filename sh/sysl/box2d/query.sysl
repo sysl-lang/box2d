@@ -40,6 +40,7 @@ module sh.sysl.box2d
 import sh.sysl.box2d.c
 import sh.sysl.box2d.math.{Vec2, AABB, zero}
 import sysl.buf.{Buf, buf}
+import sysl.raw.ptr_cast
 
 // ## What a ray cast found
 
@@ -56,7 +57,7 @@ struct RayHit
 
 impl Display for RayHit
     display(self, out: *Writer, fmt: FormatSpec) =
-        display_str(str(self.shape) + " at " + str(self.point) + " (" + str(self.fraction) + ")", out, fmt)
+        display_str(self.shape.to_string() + " at " + self.point.to_string() + " (" + self.fraction.to_string() + ")", out, fmt)
 end RayHit
 
 // ## Collecting visitors

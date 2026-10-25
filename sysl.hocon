@@ -16,7 +16,7 @@
 // arrived against `sysl.sum`, and compiles it as more modules.
 //
 //     dependencies {
-//       box2d { git = "github.com/sysl-lang/box2d", version = "0.1.4" }
+//       box2d { git = "github.com/sysl-lang/box2d", version = "0.1.5" }
 //     }
 //
 // The coordinate is identity rather than a URL, so it carries no `https://`, and the version is the
@@ -24,7 +24,7 @@
 
 package {
   name    = "box2d"
-  version = "0.1.4"
+  version = "0.1.5"
 
   // **The oldest compiler this builds with, and it is a released one.** `types.sysl` names Box2D's
   // shapes, ids, defs and events from the pleasant layer with `type Polygon = c.Polygon` — a
@@ -37,7 +37,7 @@ package {
   // `2.0 * v` needs an `impl` whose subject is `f32` and whose trait argument is `Vec2`, a block
   // that belongs where `Vec2` is declared. A `val`-bound slice is writable through, so the
   // buffers `shapes` and `overlap_aabb` fill are `val`s.
-  sysl = "0.1.0-alpha.8"
+  sysl = "0.6.0"
 }
 
 // **There is no shim.c, and that is the headline fact about this binding.**

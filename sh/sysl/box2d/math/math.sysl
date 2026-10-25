@@ -133,7 +133,7 @@ impl Eq for Vec2
 end Vec2
 
 impl Display for Vec2
-    display(self, out: *Writer, fmt: FormatSpec) = display_str("(" + str(self.x) + ", " + str(self.y) + ")", out, fmt)
+    display(self, out: *Writer, fmt: FormatSpec) = display_str("(" + self.x.to_string() + ", " + self.y.to_string() + ")", out, fmt)
 end Vec2
 
 // The zero vector, named because `Vec2(0.0, 0.0)` appears in every program that uses this package.
@@ -198,7 +198,7 @@ impl Eq for Rot
 end Rot
 
 impl Display for Rot
-    display(self, out: *Writer, fmt: FormatSpec) = display_str(str(self.angle()) + " rad", out, fmt)
+    display(self, out: *Writer, fmt: FormatSpec) = display_str(self.angle().to_string() + " rad", out, fmt)
 end Rot
 
 // The identity rotation.
@@ -324,7 +324,7 @@ end Transform
 
 impl Display for Transform
     display(self, out: *Writer, fmt: FormatSpec) =
-        display_str(str(self.p) + " @ " + str(self.q), out, fmt)
+        display_str(self.p.to_string() + " @ " + self.q.to_string(), out, fmt)
 end Transform
 
 // The transform that moves and turns nothing.
@@ -375,7 +375,7 @@ end AABB
 
 impl Display for AABB
     display(self, out: *Writer, fmt: FormatSpec) =
-        display_str(str(self.lower_bound) + ".." + str(self.upper_bound), out, fmt)
+        display_str(self.lower_bound.to_string() + ".." + self.upper_bound.to_string(), out, fmt)
 end AABB
 
 struct Plane
@@ -390,5 +390,5 @@ end Plane
 
 impl Display for Plane
     display(self, out: *Writer, fmt: FormatSpec) =
-        display_str(str(self.normal) + " @ " + str(self.offset), out, fmt)
+        display_str(self.normal.to_string() + " @ " + self.offset.to_string(), out, fmt)
 end Plane

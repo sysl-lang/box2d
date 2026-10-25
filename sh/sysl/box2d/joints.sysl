@@ -79,7 +79,7 @@ end Joint
 
 impl Display for Joint
     display(self, out: *Writer, fmt: FormatSpec) =
-        display_str(str(self.kind()) + " joint " + str(self.id.index1), out, fmt)
+        display_str(self.kind().to_string() + " joint " + self.id.index1.to_string(), out, fmt)
 end Joint
 
 // ## Revolute — a hinge
