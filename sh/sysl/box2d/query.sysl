@@ -16,7 +16,7 @@
 //     private collect(shape: ShapeId, ctx: *u8) -> bool
 //         val found: *Buf[ShapeId] = ptr_cast(ctx)
 //
-//         found[0].push(shape)
+//         found.push(shape)
 //         true
 //     end collect
 //
@@ -73,7 +73,7 @@ end RayHit
 collect_shape(shape: ShapeId, ctx: *u8) -> bool
     val found: *Buf[ShapeId] = ptr_cast(ctx)
 
-    found[0].push(shape)
+    found.push(shape)
     true
 end collect_shape
 
@@ -91,10 +91,10 @@ struct CastCollector
 collect_cast(shape: ShapeId, point: Vec2, normal: Vec2, fraction: f32, ctx: *u8) -> f32
     val into: *CastCollector = ptr_cast(ctx)
 
-    into[0].hits.push(shape)
-    into[0].points.push(point)
-    into[0].normals.push(normal)
-    into[0].fractions.push(fraction)
+    into.hits.push(shape)
+    into.points.push(point)
+    into.normals.push(normal)
+    into.fractions.push(fraction)
     1.0
 end collect_cast
 
