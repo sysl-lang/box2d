@@ -98,19 +98,15 @@ end Vec2
 
 impl Add for Vec2
     add(self, rhs: Vec2) -> Vec2 = Vec2(self.x + rhs.x, self.y + rhs.y)
-end Vec2
 
 impl Sub for Vec2
     sub(self, rhs: Vec2) -> Vec2 = Vec2(self.x - rhs.x, self.y - rhs.y)
-end Vec2
 
 impl Neg for Vec2
     neg(self) -> Vec2 = Vec2(-self.x, -self.y)
-end Vec2
 
 impl Mul[f32] for Vec2
     mul(self, rhs: f32) -> Vec2 = Vec2(self.x * rhs, self.y * rhs)
-end Vec2
 
 // **The scalar on the left, which this file said was impossible until sysl 0.0.96.** The claim was
 // that `2.0 * v` needs an `impl Mul[Vec2] for f32` and that `14 §5` puts an `impl` in the module
@@ -126,15 +122,12 @@ end Vec2
 // two ordinary types, so there is no such block to write.
 impl Mul[Vec2, Vec2] for f32
     mul(self, v: Vec2) -> Vec2 = v * self
-end f32
 
 impl Eq for Vec2
     eq(self, rhs: Vec2) -> bool = self.x == rhs.x && self.y == rhs.y
-end Vec2
 
 impl Display for Vec2
     display(self, out: *Writer, fmt: FormatSpec) = display_str("(" + self.x.to_string() + ", " + self.y.to_string() + ")", out, fmt)
-end Vec2
 
 // The zero vector, named because `Vec2(0.0, 0.0)` appears in every program that uses this package.
 zero() -> Vec2 = Vec2(0.0, 0.0)
@@ -191,15 +184,12 @@ end Rot
 // Composing two rotations is multiplying them, which is what storing a cosine and a sine buys.
 impl Mul for Rot
     mul(self, rhs: Rot) -> Rot = Rot(self.c * rhs.c - self.s * rhs.s, self.s * rhs.c + self.c * rhs.s)
-end Rot
 
 impl Eq for Rot
     eq(self, rhs: Rot) -> bool = self.c == rhs.c && self.s == rhs.s
-end Rot
 
 impl Display for Rot
     display(self, out: *Writer, fmt: FormatSpec) = display_str(self.angle().to_string() + " rad", out, fmt)
-end Rot
 
 // The identity rotation.
 identity() -> Rot = Rot(1.0, 0.0)
@@ -320,12 +310,10 @@ end Transform
 
 impl Eq for Transform
     eq(self, rhs: Transform) -> bool = self.p == rhs.p && self.q == rhs.q
-end Transform
 
 impl Display for Transform
     display(self, out: *Writer, fmt: FormatSpec) =
         display_str(self.p.to_string() + " @ " + self.q.to_string(), out, fmt)
-end Transform
 
 // The transform that moves and turns nothing.
 identity_transform() -> Transform = Transform(Vec2(0.0, 0.0), Rot(1.0, 0.0))
@@ -371,12 +359,10 @@ end AABB
 
 impl Eq for AABB
     eq(self, rhs: AABB) -> bool = self.lower_bound == rhs.lower_bound && self.upper_bound == rhs.upper_bound
-end AABB
 
 impl Display for AABB
     display(self, out: *Writer, fmt: FormatSpec) =
         display_str(self.lower_bound.to_string() + ".." + self.upper_bound.to_string(), out, fmt)
-end AABB
 
 struct Plane
     normal: Vec2
@@ -391,4 +377,3 @@ end Plane
 impl Display for Plane
     display(self, out: *Writer, fmt: FormatSpec) =
         display_str(self.normal.to_string() + " @ " + self.offset.to_string(), out, fmt)
-end Plane

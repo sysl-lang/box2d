@@ -58,7 +58,6 @@ struct RayHit
 impl Display for RayHit
     display(self, out: *Writer, fmt: FormatSpec) =
         display_str(self.shape.to_string() + " at " + self.point.to_string() + " (" + self.fraction.to_string() + ")", out, fmt)
-end RayHit
 
 // ## Collecting visitors
 //

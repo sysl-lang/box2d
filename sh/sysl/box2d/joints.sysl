@@ -75,12 +75,10 @@ impl Eq for Joint
     eq(self, rhs: Joint) -> bool =
         self.id.index1 == rhs.id.index1 && self.id.world0 == rhs.id.world0 &&
         self.id.generation == rhs.id.generation
-end Joint
 
 impl Display for Joint
     display(self, out: *Writer, fmt: FormatSpec) =
         display_str(self.kind().to_string() + " joint " + self.id.index1.to_string(), out, fmt)
-end Joint
 
 // ## Revolute — a hinge
 //

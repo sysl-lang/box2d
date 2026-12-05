@@ -112,7 +112,6 @@ end BodyKind
 
 impl Eq for BodyKind
     eq(self, rhs: BodyKind) -> bool = self.code() == rhs.code()
-end BodyKind
 
 impl Display for BodyKind
     display(self, out: *Writer, fmt: FormatSpec)
@@ -123,7 +122,6 @@ impl Display for BodyKind
             Other(n) -> "body type " + n.to_string()
 
         display_str(s, out, fmt)
-end BodyKind
 
 // What geometry a shape is.
 enum ShapeKind
@@ -157,7 +155,6 @@ end ShapeKind
 
 impl Eq for ShapeKind
     eq(self, rhs: ShapeKind) -> bool = self.code() == rhs.code()
-end ShapeKind
 
 impl Display for ShapeKind
     display(self, out: *Writer, fmt: FormatSpec)
@@ -170,7 +167,6 @@ impl Display for ShapeKind
             Other(n) -> "shape type " + n.to_string()
 
         display_str(s, out, fmt)
-end ShapeKind
 
 // Which of the eight constraints a joint is.
 enum JointKind
@@ -211,7 +207,6 @@ end JointKind
 
 impl Eq for JointKind
     eq(self, rhs: JointKind) -> bool = self.code() == rhs.code()
-end JointKind
 
 impl Display for JointKind
     display(self, out: *Writer, fmt: FormatSpec)
@@ -227,7 +222,6 @@ impl Display for JointKind
             Other(n) -> "joint type " + n.to_string()
 
         display_str(s, out, fmt)
-end JointKind
 
 // ## The world
 
@@ -604,13 +598,11 @@ impl Eq for Body
     eq(self, rhs: Body) -> bool =
         self.id.index1 == rhs.id.index1 && self.id.world0 == rhs.id.world0 &&
         self.id.generation == rhs.id.generation
-end Body
 
 // A body renders as its index and generation, which is what a failing test needs to tell two apart.
 impl Display for Body
     display(self, out: *Writer, fmt: FormatSpec) =
         display_str("body " + self.id.index1.to_string() + "." + self.id.generation.to_string(), out, fmt)
-end Body
 
 // ## Shapes
 
@@ -703,12 +695,10 @@ impl Eq for Shape
     eq(self, rhs: Shape) -> bool =
         self.id.index1 == rhs.id.index1 && self.id.world0 == rhs.id.world0 &&
         self.id.generation == rhs.id.generation
-end Shape
 
 impl Display for Shape
     display(self, out: *Writer, fmt: FormatSpec) =
         display_str("shape " + self.id.index1.to_string() + "." + self.id.generation.to_string(), out, fmt)
-end Shape
 
 // ## Chains
 //
