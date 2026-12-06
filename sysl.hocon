@@ -16,7 +16,7 @@
 // arrived against `sysl.sum`, and compiles it as more modules.
 //
 //     dependencies {
-//       box2d { git = "github.com/sysl-lang/box2d", version = "0.1.6" }
+//       box2d { git = "github.com/sysl-lang/box2d", version = "0.1.7" }
 //     }
 //
 // The coordinate is identity rather than a URL, so it carries no `https://`, and the version is the
@@ -24,7 +24,7 @@
 
 package {
   name    = "box2d"
-  version = "0.1.6"
+  version = "0.1.7"
 
   // **The oldest compiler this builds with, and it is a released one.** `types.sysl` names Box2D's
   // shapes, ids, defs and events from the pleasant layer with `type Polygon = c.Polygon` — a
