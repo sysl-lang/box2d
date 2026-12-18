@@ -52,11 +52,11 @@ extern "b2IsValidPlane" is_valid_plane(a: Plane) -> bool
 // A polygon is built rather than filled in: `make_box` and friends bypass the hull, and anything
 // else goes through `compute_hull`, which welds close points and drops collinear ones.
 
-extern "b2ComputeHull" compute_hull(points: *Vec2, count: i32) -> Hull
-extern "b2ValidateHull" validate_hull(hull: *Hull) -> bool
-extern "b2MakePolygon" make_polygon(hull: *Hull, radius: f32) -> Polygon
-extern "b2MakeOffsetPolygon" make_offset_polygon(hull: *Hull, position: Vec2, rotation: Rot) -> Polygon
-extern "b2MakeOffsetRoundedPolygon" make_offset_rounded_polygon(hull: *Hull, position: Vec2, rotation: Rot,
+extern "b2ComputeHull" compute_hull(points: *const Vec2, count: i32) -> Hull
+extern "b2ValidateHull" validate_hull(hull: *const Hull) -> bool
+extern "b2MakePolygon" make_polygon(hull: *const Hull, radius: f32) -> Polygon
+extern "b2MakeOffsetPolygon" make_offset_polygon(hull: *const Hull, position: Vec2, rotation: Rot) -> Polygon
+extern "b2MakeOffsetRoundedPolygon" make_offset_rounded_polygon(hull: *const Hull, position: Vec2, rotation: Rot,
                                                                radius: f32) -> Polygon
 extern "b2MakeSquare" make_square(half_width: f32) -> Polygon
 extern "b2MakeBox" make_box(half_width: f32, half_height: f32) -> Polygon
@@ -64,25 +64,25 @@ extern "b2MakeRoundedBox" make_rounded_box(half_width: f32, half_height: f32, ra
 extern "b2MakeOffsetBox" make_offset_box(half_width: f32, half_height: f32, center: Vec2, rotation: Rot) -> Polygon
 extern "b2MakeOffsetRoundedBox" make_offset_rounded_box(half_width: f32, half_height: f32, center: Vec2,
                                                        rotation: Rot, radius: f32) -> Polygon
-extern "b2TransformPolygon" transform_polygon(transform: Transform, polygon: *Polygon) -> Polygon
+extern "b2TransformPolygon" transform_polygon(transform: Transform, polygon: *const Polygon) -> Polygon
 
-extern "b2ComputeCircleMass" compute_circle_mass(shape: *Circle, density: f32) -> MassData
-extern "b2ComputeCapsuleMass" compute_capsule_mass(shape: *Capsule, density: f32) -> MassData
-extern "b2ComputePolygonMass" compute_polygon_mass(shape: *Polygon, density: f32) -> MassData
+extern "b2ComputeCircleMass" compute_circle_mass(shape: *const Circle, density: f32) -> MassData
+extern "b2ComputeCapsuleMass" compute_capsule_mass(shape: *const Capsule, density: f32) -> MassData
+extern "b2ComputePolygonMass" compute_polygon_mass(shape: *const Polygon, density: f32) -> MassData
 
-extern "b2ComputeCircleAABB" compute_circle_aabb(shape: *Circle, transform: Transform) -> AABB
-extern "b2ComputeCapsuleAABB" compute_capsule_aabb(shape: *Capsule, transform: Transform) -> AABB
-extern "b2ComputePolygonAABB" compute_polygon_aabb(shape: *Polygon, transform: Transform) -> AABB
-extern "b2ComputeSegmentAABB" compute_segment_aabb(shape: *Segment, transform: Transform) -> AABB
+extern "b2ComputeCircleAABB" compute_circle_aabb(shape: *const Circle, transform: Transform) -> AABB
+extern "b2ComputeCapsuleAABB" compute_capsule_aabb(shape: *const Capsule, transform: Transform) -> AABB
+extern "b2ComputePolygonAABB" compute_polygon_aabb(shape: *const Polygon, transform: Transform) -> AABB
+extern "b2ComputeSegmentAABB" compute_segment_aabb(shape: *const Segment, transform: Transform) -> AABB
 
-extern "b2PointInCircle" point_in_circle(point: Vec2, shape: *Circle) -> bool
-extern "b2PointInCapsule" point_in_capsule(point: Vec2, shape: *Capsule) -> bool
-extern "b2PointInPolygon" point_in_polygon(point: Vec2, shape: *Polygon) -> bool
+extern "b2PointInCircle" point_in_circle(point: Vec2, shape: *const Circle) -> bool
+extern "b2PointInCapsule" point_in_capsule(point: Vec2, shape: *const Capsule) -> bool
+extern "b2PointInPolygon" point_in_polygon(point: Vec2, shape: *const Polygon) -> bool
 
-extern "b2RayCastCircle" ray_cast_circle(input: *RayCastInput, shape: *Circle) -> CastOutput
-extern "b2RayCastCapsule" ray_cast_capsule(input: *RayCastInput, shape: *Capsule) -> CastOutput
-extern "b2RayCastSegment" ray_cast_segment(input: *RayCastInput, shape: *Segment, one_sided: bool) -> CastOutput
-extern "b2RayCastPolygon" ray_cast_polygon(input: *RayCastInput, shape: *Polygon) -> CastOutput
+extern "b2RayCastCircle" ray_cast_circle(input: *const RayCastInput, shape: *const Circle) -> CastOutput
+extern "b2RayCastCapsule" ray_cast_capsule(input: *const RayCastInput, shape: *const Capsule) -> CastOutput
+extern "b2RayCastSegment" ray_cast_segment(input: *const RayCastInput, shape: *const Segment, one_sided: bool) -> CastOutput
+extern "b2RayCastPolygon" ray_cast_polygon(input: *const RayCastInput, shape: *const Polygon) -> CastOutput
 
 // ## The definitions
 //
@@ -110,7 +110,7 @@ extern "b2DefaultWheelJointDef" default_wheel_joint_def() -> WheelJointDef
 
 // ## The world
 
-extern "b2CreateWorld" create_world(def: *WorldDef) -> WorldId
+extern "b2CreateWorld" create_world(def: *const WorldDef) -> WorldId
 extern "b2DestroyWorld" destroy_world(world_id: WorldId)
 extern "b2World_IsValid" world_is_valid(id: WorldId) -> bool
 extern "b2World_Step" world_step(world_id: WorldId, time_step: f32, sub_step_count: i32)
@@ -140,7 +140,7 @@ extern "b2World_GetAwakeBodyCount" world_get_awake_body_count(world_id: WorldId)
 extern "b2World_SetUserData" world_set_user_data(world_id: WorldId, user_data: *u8)
 extern "b2World_GetUserData" world_get_user_data(world_id: WorldId) -> *u8
 extern "b2World_RebuildStaticTree" world_rebuild_static_tree(world_id: WorldId)
-extern "b2World_Explode" world_explode(world_id: WorldId, def: *ExplosionDef)
+extern "b2World_Explode" world_explode(world_id: WorldId, def: *const ExplosionDef)
 
 // The five callback registrations. Each takes an address, and since 0.0.55 an `@export`ed sysl
 // function has one — see `0136` and `0137`, and the module above for what a caller writes.
@@ -159,28 +159,28 @@ extern "b2World_SetRestitutionCallback" world_set_restitution_callback(world_id:
 
 extern "b2World_OverlapAABB" world_overlap_aabb(world_id: WorldId, aabb: AABB, filter: QueryFilter,
                                                 fcn: *extern(ShapeId, *u8) -> bool, context: *u8) -> TreeStats
-extern "b2World_OverlapShape" world_overlap_shape(world_id: WorldId, proxy: *ShapeProxy, filter: QueryFilter,
+extern "b2World_OverlapShape" world_overlap_shape(world_id: WorldId, proxy: *const ShapeProxy, filter: QueryFilter,
                                                   fcn: *extern(ShapeId, *u8) -> bool, context: *u8) -> TreeStats
 extern "b2World_CastRay" world_cast_ray(world_id: WorldId, origin: Vec2, translation: Vec2, filter: QueryFilter,
                                         fcn: *extern(ShapeId, Vec2, Vec2, f32, *u8) -> f32,
                                         context: *u8) -> TreeStats
 extern "b2World_CastRayClosest" world_cast_ray_closest(world_id: WorldId, origin: Vec2, translation: Vec2,
                                                        filter: QueryFilter) -> RayResult
-extern "b2World_CastShape" world_cast_shape(world_id: WorldId, proxy: *ShapeProxy, translation: Vec2,
+extern "b2World_CastShape" world_cast_shape(world_id: WorldId, proxy: *const ShapeProxy, translation: Vec2,
                                             filter: QueryFilter,
                                             fcn: *extern(ShapeId, Vec2, Vec2, f32, *u8) -> f32,
                                             context: *u8) -> TreeStats
 
 // ## Bodies
 
-extern "b2CreateBody" create_body(world_id: WorldId, def: *BodyDef) -> BodyId
+extern "b2CreateBody" create_body(world_id: WorldId, def: *const BodyDef) -> BodyId
 extern "b2DestroyBody" destroy_body(body_id: BodyId)
 extern "b2Body_IsValid" body_is_valid(id: BodyId) -> bool
 extern "b2Body_GetWorld" body_get_world(body_id: BodyId) -> WorldId
 
 extern "b2Body_GetType" body_get_type(body_id: BodyId) -> i32
 extern "b2Body_SetType" body_set_type(body_id: BodyId, kind: i32)
-extern "b2Body_SetName" body_set_name(body_id: BodyId, name: *u8)
+extern "b2Body_SetName" body_set_name(body_id: BodyId, name: *const u8)
 extern "b2Body_GetName" body_get_name(body_id: BodyId) -> *u8
 extern "b2Body_SetUserData" body_set_user_data(body_id: BodyId, user_data: *u8)
 extern "b2Body_GetUserData" body_get_user_data(body_id: BodyId) -> *u8
@@ -253,10 +253,10 @@ extern "b2Body_ComputeAABB" body_compute_aabb(body_id: BodyId) -> AABB
 
 // ## Shapes
 
-extern "b2CreateCircleShape" create_circle_shape(body_id: BodyId, def: *ShapeDef, circle: *Circle) -> ShapeId
-extern "b2CreateSegmentShape" create_segment_shape(body_id: BodyId, def: *ShapeDef, segment: *Segment) -> ShapeId
-extern "b2CreateCapsuleShape" create_capsule_shape(body_id: BodyId, def: *ShapeDef, capsule: *Capsule) -> ShapeId
-extern "b2CreatePolygonShape" create_polygon_shape(body_id: BodyId, def: *ShapeDef, polygon: *Polygon) -> ShapeId
+extern "b2CreateCircleShape" create_circle_shape(body_id: BodyId, def: *const ShapeDef, circle: *const Circle) -> ShapeId
+extern "b2CreateSegmentShape" create_segment_shape(body_id: BodyId, def: *const ShapeDef, segment: *const Segment) -> ShapeId
+extern "b2CreateCapsuleShape" create_capsule_shape(body_id: BodyId, def: *const ShapeDef, capsule: *const Capsule) -> ShapeId
+extern "b2CreatePolygonShape" create_polygon_shape(body_id: BodyId, def: *const ShapeDef, polygon: *const Polygon) -> ShapeId
 extern "b2DestroyShape" destroy_shape(shape_id: ShapeId, update_body_mass: bool)
 extern "b2Shape_IsValid" shape_is_valid(id: ShapeId) -> bool
 
@@ -290,7 +290,7 @@ extern "b2Shape_EnableHitEvents" shape_enable_hit_events(shape_id: ShapeId, flag
 extern "b2Shape_AreHitEventsEnabled" shape_are_hit_events_enabled(shape_id: ShapeId) -> bool
 
 extern "b2Shape_TestPoint" shape_test_point(shape_id: ShapeId, point: Vec2) -> bool
-extern "b2Shape_RayCast" shape_ray_cast(shape_id: ShapeId, input: *RayCastInput) -> CastOutput
+extern "b2Shape_RayCast" shape_ray_cast(shape_id: ShapeId, input: *const RayCastInput) -> CastOutput
 extern "b2Shape_GetClosestPoint" shape_get_closest_point(shape_id: ShapeId, target: Vec2) -> Vec2
 extern "b2Shape_GetAABB" shape_get_aabb(shape_id: ShapeId) -> AABB
 extern "b2Shape_GetMassData" shape_get_mass_data(shape_id: ShapeId) -> MassData
@@ -300,10 +300,10 @@ extern "b2Shape_GetCapsule" shape_get_capsule(shape_id: ShapeId) -> Capsule
 extern "b2Shape_GetSegment" shape_get_segment(shape_id: ShapeId) -> Segment
 extern "b2Shape_GetPolygon" shape_get_polygon(shape_id: ShapeId) -> Polygon
 extern "b2Shape_GetChainSegment" shape_get_chain_segment(shape_id: ShapeId) -> ChainSegment
-extern "b2Shape_SetCircle" shape_set_circle(shape_id: ShapeId, circle: *Circle)
-extern "b2Shape_SetCapsule" shape_set_capsule(shape_id: ShapeId, capsule: *Capsule)
-extern "b2Shape_SetSegment" shape_set_segment(shape_id: ShapeId, segment: *Segment)
-extern "b2Shape_SetPolygon" shape_set_polygon(shape_id: ShapeId, polygon: *Polygon)
+extern "b2Shape_SetCircle" shape_set_circle(shape_id: ShapeId, circle: *const Circle)
+extern "b2Shape_SetCapsule" shape_set_capsule(shape_id: ShapeId, capsule: *const Capsule)
+extern "b2Shape_SetSegment" shape_set_segment(shape_id: ShapeId, segment: *const Segment)
+extern "b2Shape_SetPolygon" shape_set_polygon(shape_id: ShapeId, polygon: *const Polygon)
 
 extern "b2Shape_GetParentChain" shape_get_parent_chain(shape_id: ShapeId) -> ChainId
 extern "b2Shape_GetContactCapacity" shape_get_contact_capacity(shape_id: ShapeId) -> i32
@@ -315,7 +315,7 @@ extern "b2Shape_GetSensorOverlaps" shape_get_sensor_overlaps(shape_id: ShapeId, 
 
 // ## Chains
 
-extern "b2CreateChain" create_chain(body_id: BodyId, def: *ChainDef) -> ChainId
+extern "b2CreateChain" create_chain(body_id: BodyId, def: *const ChainDef) -> ChainId
 extern "b2DestroyChain" destroy_chain(chain_id: ChainId)
 extern "b2Chain_IsValid" chain_is_valid(id: ChainId) -> bool
 extern "b2Chain_GetWorld" chain_get_world(chain_id: ChainId) -> WorldId
@@ -359,7 +359,7 @@ extern "b2Joint_GetConstraintTuning" joint_get_constraint_tuning(joint_id: Joint
 
 // ### Distance
 
-extern "b2CreateDistanceJoint" create_distance_joint(world_id: WorldId, def: *DistanceJointDef) -> JointId
+extern "b2CreateDistanceJoint" create_distance_joint(world_id: WorldId, def: *const DistanceJointDef) -> JointId
 extern "b2DistanceJoint_SetLength" distance_joint_set_length(joint_id: JointId, length: f32)
 extern "b2DistanceJoint_GetLength" distance_joint_get_length(joint_id: JointId) -> f32
 extern "b2DistanceJoint_GetCurrentLength" distance_joint_get_current_length(joint_id: JointId) -> f32
@@ -385,7 +385,7 @@ extern "b2DistanceJoint_GetMotorForce" distance_joint_get_motor_force(joint_id: 
 
 // ### Revolute
 
-extern "b2CreateRevoluteJoint" create_revolute_joint(world_id: WorldId, def: *RevoluteJointDef) -> JointId
+extern "b2CreateRevoluteJoint" create_revolute_joint(world_id: WorldId, def: *const RevoluteJointDef) -> JointId
 extern "b2RevoluteJoint_GetAngle" revolute_joint_get_angle(joint_id: JointId) -> f32
 extern "b2RevoluteJoint_EnableSpring" revolute_joint_enable_spring(joint_id: JointId, enable: bool)
 extern "b2RevoluteJoint_IsSpringEnabled" revolute_joint_is_spring_enabled(joint_id: JointId) -> bool
@@ -410,7 +410,7 @@ extern "b2RevoluteJoint_GetMotorTorque" revolute_joint_get_motor_torque(joint_id
 
 // ### Prismatic
 
-extern "b2CreatePrismaticJoint" create_prismatic_joint(world_id: WorldId, def: *PrismaticJointDef) -> JointId
+extern "b2CreatePrismaticJoint" create_prismatic_joint(world_id: WorldId, def: *const PrismaticJointDef) -> JointId
 extern "b2PrismaticJoint_GetTranslation" prismatic_joint_get_translation(joint_id: JointId) -> f32
 extern "b2PrismaticJoint_GetSpeed" prismatic_joint_get_speed(joint_id: JointId) -> f32
 extern "b2PrismaticJoint_EnableSpring" prismatic_joint_enable_spring(joint_id: JointId, enable: bool)
@@ -438,7 +438,7 @@ extern "b2PrismaticJoint_GetMotorForce" prismatic_joint_get_motor_force(joint_id
 
 // ### Weld
 
-extern "b2CreateWeldJoint" create_weld_joint(world_id: WorldId, def: *WeldJointDef) -> JointId
+extern "b2CreateWeldJoint" create_weld_joint(world_id: WorldId, def: *const WeldJointDef) -> JointId
 extern "b2WeldJoint_SetLinearHertz" weld_joint_set_linear_hertz(joint_id: JointId, hertz: f32)
 extern "b2WeldJoint_GetLinearHertz" weld_joint_get_linear_hertz(joint_id: JointId) -> f32
 extern "b2WeldJoint_SetLinearDampingRatio" weld_joint_set_linear_damping_ratio(joint_id: JointId, ratio: f32)
@@ -450,7 +450,7 @@ extern "b2WeldJoint_GetAngularDampingRatio" weld_joint_get_angular_damping_ratio
 
 // ### Wheel
 
-extern "b2CreateWheelJoint" create_wheel_joint(world_id: WorldId, def: *WheelJointDef) -> JointId
+extern "b2CreateWheelJoint" create_wheel_joint(world_id: WorldId, def: *const WheelJointDef) -> JointId
 extern "b2WheelJoint_EnableSpring" wheel_joint_enable_spring(joint_id: JointId, enable: bool)
 extern "b2WheelJoint_IsSpringEnabled" wheel_joint_is_spring_enabled(joint_id: JointId) -> bool
 extern "b2WheelJoint_SetSpringHertz" wheel_joint_set_spring_hertz(joint_id: JointId, hertz: f32)
@@ -472,7 +472,7 @@ extern "b2WheelJoint_GetMotorTorque" wheel_joint_get_motor_torque(joint_id: Join
 
 // ### Motor and mouse
 
-extern "b2CreateMotorJoint" create_motor_joint(world_id: WorldId, def: *MotorJointDef) -> JointId
+extern "b2CreateMotorJoint" create_motor_joint(world_id: WorldId, def: *const MotorJointDef) -> JointId
 extern "b2MotorJoint_SetLinearOffset" motor_joint_set_linear_offset(joint_id: JointId, offset: Vec2)
 extern "b2MotorJoint_GetLinearOffset" motor_joint_get_linear_offset(joint_id: JointId) -> Vec2
 extern "b2MotorJoint_SetAngularOffset" motor_joint_set_angular_offset(joint_id: JointId, offset: f32)
@@ -484,7 +484,7 @@ extern "b2MotorJoint_GetMaxTorque" motor_joint_get_max_torque(joint_id: JointId)
 extern "b2MotorJoint_SetCorrectionFactor" motor_joint_set_correction_factor(joint_id: JointId, factor: f32)
 extern "b2MotorJoint_GetCorrectionFactor" motor_joint_get_correction_factor(joint_id: JointId) -> f32
 
-extern "b2CreateMouseJoint" create_mouse_joint(world_id: WorldId, def: *MouseJointDef) -> JointId
+extern "b2CreateMouseJoint" create_mouse_joint(world_id: WorldId, def: *const MouseJointDef) -> JointId
 extern "b2MouseJoint_SetTarget" mouse_joint_set_target(joint_id: JointId, target: Vec2)
 extern "b2MouseJoint_GetTarget" mouse_joint_get_target(joint_id: JointId) -> Vec2
 extern "b2MouseJoint_SetSpringHertz" mouse_joint_set_spring_hertz(joint_id: JointId, hertz: f32)
@@ -496,4 +496,4 @@ extern "b2MouseJoint_GetMaxForce" mouse_joint_get_max_force(joint_id: JointId) -
 
 // ### Filter — a joint that only disables collision between two bodies
 
-extern "b2CreateFilterJoint" create_filter_joint(world_id: WorldId, def: *FilterJointDef) -> JointId
+extern "b2CreateFilterJoint" create_filter_joint(world_id: WorldId, def: *const FilterJointDef) -> JointId
