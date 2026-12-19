@@ -315,7 +315,7 @@ struct BodyDef
     angular_damping: f32
     gravity_scale: f32
     sleep_threshold: f32
-    name: *u8
+    name: *const u8
     user_data: *u8
     enable_sleep: bool
     is_awake: bool

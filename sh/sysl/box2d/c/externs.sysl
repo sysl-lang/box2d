@@ -181,7 +181,7 @@ extern "b2Body_GetWorld" body_get_world(body_id: BodyId) -> WorldId
 extern "b2Body_GetType" body_get_type(body_id: BodyId) -> i32
 extern "b2Body_SetType" body_set_type(body_id: BodyId, kind: i32)
 extern "b2Body_SetName" body_set_name(body_id: BodyId, name: *const u8)
-extern "b2Body_GetName" body_get_name(body_id: BodyId) -> *u8
+extern "b2Body_GetName" body_get_name(body_id: BodyId) -> *const u8
 extern "b2Body_SetUserData" body_set_user_data(body_id: BodyId, user_data: *u8)
 extern "b2Body_GetUserData" body_get_user_data(body_id: BodyId) -> *u8
 
